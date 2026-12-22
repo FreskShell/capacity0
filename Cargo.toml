@@ -1,0 +1,58 @@
+[package]
+name = "capacity"
+version = "0.1.0"
+edition = "2024"
+description = "Reliable payment event processor with durability, idempotency, and backpressure control"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/example/capacity"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.40", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Persistence - using sled for embedded key-value store with ACID guarantees
+sled = { version = "0.34", features = ["compression"] }
+
+# UUID for event IDs
+uuid = { version = "1.8", features = ["v7", "serde"] }
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Async traits
+async-trait = "0.1"
+
+# Tracing for observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Configuration
+config = "0.14"
+toml = "0.8"
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Random for jitter
+rand = "0.8"
+
+# Metrics - pin to single version
+metrics = "0.21"
+metrics-exporter-prometheus = "0.13"
+
+# Shutdown handling
+tokio-util = "0.7"
+
+[dev-dependencies]
+tempfile = "3.10"
+proptest = "1.4"
+mockall = "0.13"
+
+[[bin]]
+name = "capacity-example"
+path = "examples/main.rs"

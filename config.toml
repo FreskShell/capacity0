@@ -1,0 +1,27 @@
+[persistence]
+path = "./data/payment_processor"
+sync_writes = true
+cache_capacity = 67108864  # 64MB
+
+[processing]
+max_concurrency = 10
+handler_timeout_ms = 30000
+event_buffer_size = 1000
+shutdown_timeout_ms = 60000
+
+[retry]
+max_attempts = 5
+initial_delay_ms = 1000
+max_delay_ms = 60000
+backoff_multiplier = 2.0
+jitter_factor = 0.1
+
+[dead_letter]
+enabled = true
+max_size = 10000
+path = null
+
+[metrics]
+enabled = true
+address = "0.0.0.0"
+port = 9090
